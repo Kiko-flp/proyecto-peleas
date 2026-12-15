@@ -54,3 +54,14 @@ Este proyecto utiliza un modelo de doble licencia detallado en el archivo [LICEN
 * **Código fuente:** **GNU General Public License v3.0 (GPL-3.0)** — Cualquier obra derivada debe mantener el reconocimiento de autoría original y distribuirse bajo la misma licencia libre.
 * **Contenido editorial y estructura de guías:** **Creative Commons BY-NC-SA 4.0** — Se exige atribución, se prohíbe su uso comercial sin autorización y cualquier adaptación debe compartirse bajo los mismos términos.
 * **Aviso de marcas:** *Mortal Kombat*, *Street Fighter*, *Tekken*, *Dragon Ball FighterZ*, *Guilty Gear* y *Super Smash Bros.* son marcas registradas de sus respectivos propietarios y se documentan con fines exclusivamente educativos e informativos para la comunidad.
+
+### Esquema de arquitectura y servicios
+
+**Leyenda:** 🟣 Importante · 🔵 Almacenamiento / APIs opcionales
+
+```text
+FGC Vault (Node.js + Express + Bot Telegram)
+├── 🟣 Servidor Web (HTML5 / CSS3 / JS + API REST)     -> Catálogo, guías, frame data y traductor FGC
+├── 🟣 Bot de Telegram (opcional / webhook o polling)  -> Administración y sincronización
+└── 🔵 Integraciones opcionales (.env)                 -> Supabase / Cloud Sync, CDN animaciones, Start.gg y YouTube
+```
