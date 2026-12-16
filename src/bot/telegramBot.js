@@ -129,6 +129,7 @@ class TelegramBotManager {
   async registerBotCommands() {
     await this.callTelegram("setMyCommands", {
       commands: [
+        { command: "start", description: "Iniciar bot y abrir panel" },
         { command: "menu", description: "Abrir panel de administración" },
         { command: "moderacion", description: "Ver propuestas y solicitudes pendientes" },
         { command: "estado", description: "Estado del sistema y últimos logs" },
