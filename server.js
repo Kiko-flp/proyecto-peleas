@@ -12,7 +12,7 @@ const { FGC_EVENTS, CURATED_FGC_NEWS, getFgcNews, getFgcEvents } = require("./sr
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const PRIVATE_OWNER_KEY = (process.env.ADMIN_SECRET_KEY || process.env.TELEGRAM_ADMIN_CHAT_ID || "****").trim();
+const PRIVATE_OWNER_KEY = (process.env.ADMIN_SECRET_KEY || process.env.TELEGRAM_ADMIN_CHAT_ID || "").trim();
 
 // Almacén en memoria de códigos temporales OTP enviados al Telegram privado del propietario y sesiones activas
 let currentOwnerOtp = null;

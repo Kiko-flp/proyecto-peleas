@@ -15,7 +15,7 @@ const { CURATED_FGC_NEWS, getFgcNews } = require("../data/fgcNews");
 class TelegramBotManager {
   constructor() {
     this.token = (process.env.TELEGRAM_BOT_TOKEN || "").trim();
-    this.botId = this.token.includes(":") ? this.token.split(":")[0].trim() : "****";
+    this.botId = this.token.includes(":") ? this.token.split(":")[0].trim() : "";
 
     const envChatId = (process.env.TELEGRAM_ADMIN_CHAT_ID || "").trim();
     this.adminChatId =
