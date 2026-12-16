@@ -419,21 +419,21 @@ class TelegramBotManager {
         return;
       }
 
-      if (text.startsWith("/start") || text.startsWith("/menu") || text.startsWith("/admin")) {
+      if (text.startsWith("/start") || text.startsWith("/menu") || text.startsWith("/admin") || text === "📋 Menú") {
         await this.sendMainMenu(chatId);
-      } else if (text.startsWith("/moderacion")) {
+      } else if (text.startsWith("/moderacion") || text === "🛡️ Moderación") {
         await this.sendModerationQueueMenu(chatId);
-      } else if (text.startsWith("/estado")) {
+      } else if (text.startsWith("/estado") || text === "📊 Estado") {
         await this.sendSystemStatusMenu(chatId);
-      } else if (text.startsWith("/otp")) {
+      } else if (text.startsWith("/otp") || text === "🔑 Generar OTP") {
         await this.handleGenerateAdminOtp(chatId);
-      } else if (text.startsWith("/miid")) {
+      } else if (text.startsWith("/miid") || text === "🆔 Mi Chat ID") {
         await this.callTelegram("sendMessage", {
           chat_id: chatId,
           text: `🔒 *Admin Privado Clayface*\n🆔 Tu Chat ID es: \`${fromId}\``,
           parse_mode: "Markdown"
         });
-      } else if (text.startsWith("/backup")) {
+      } else if (text.startsWith("/backup") || text === "☁️ Backup JSON") {
         const snapshot = {
           updatedAt: new Date().toISOString(),
           mode: this.mode,
@@ -889,6 +889,21 @@ class TelegramBotManager {
       `• 🎮 *Catálogo:* ${games.length} juegos | ${totalChars} personajes (${lockedCount} con 🔒)\n` +
       `• 🌐 *Comunidad / Hoja de Ruta:* ${commCount} wikis | ${roadmapCount} tareas\n\n` +
       `Selecciona un módulo administrativo:`;
+
+    await this.callTelegram("sendMessage", {
+      chat_id: chatId,
+      text: "🤖 *Panel de control de FGC Vault*\nSelecciona una opción del menú:",
+      parse_mode: "Markdown",
+      reply_markup: {
+        keyboard: [
+          ["🛡️ Moderación", "📊 Estado"],
+          ["🔑 Generar OTP", "☁️ Backup JSON"],
+          ["🆔 Mi Chat ID", "📋 Menú"]
+        ],
+        resize_keyboard: true,
+        is_persistent: true
+      }
+    });
 
     await this.callTelegram("sendMessage", {
       chat_id: chatId,
