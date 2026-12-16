@@ -65,3 +65,17 @@ FGC Vault (Node.js + Express + Bot Telegram)
 ├── 🟣 Bot de Telegram (opcional / webhook o polling)  -> Administración y sincronización
 └── 🔵 Integraciones opcionales (.env)                 -> Supabase / Cloud Sync, CDN animaciones, Start.gg y YouTube
 ```
+
+### Entorno del Bot de Telegram (`systemd`)
+
+Siguiendo la misma estructura que en `aws`, el bot independiente (`bot.js`) puede desplegarse como servicio `systemd` en Debian/Ubuntu con las credenciales protegidas fuera del repositorio:
+
+- **`config/telegram/telegram.env.example`**: plantilla de variables para copiar en `/etc/fgc-vault/telegram.env` (`chmod 600`).
+- **`config/telegram/fgc-vault-bot.service.example`**: unidad `systemd` (`fgc-vault-bot.service`) con reinicio automático (`Restart=always`).
+- **`scripts/instalar-bot-telegram.sh`**: instalador portable (detecta el `CHAT_ID` desde `getUpdates` si se omite, instala dependencias, protege `/etc/fgc-vault/telegram.env` y activa el servicio).
+- **`scripts/verificar-bot.sh`**: comprueba `node`, los permisos de `/etc/fgc-vault/telegram.env` y el estado de `fgc-vault-bot.service`.
+
+```bash
+sudo TELEGRAM_BOT_TOKEN="<TU_TOKEN>" ./scripts/instalar-bot-telegram.sh
+./scripts/verificar-bot.sh
+```

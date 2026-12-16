@@ -15,13 +15,24 @@ jobs:
 
       - name: Verificar archivos base del repositorio
         run: |
-          for f in README.md LICENSE .gitignore .env.example; do
+          for f in README.md LICENSE .gitignore .env.example config/telegram/telegram.env.example config/telegram/fgc-vault-bot.service.example; do
             test -f "$f" || { echo "Falta $f"; exit 1; }
+          done
+
+      - name: Comprobar sintaxis Bash (bash -n)
+        run: |
+          for s in scripts/*.sh; do
+            echo "Comprobando $s..."
+            bash -n "$s"
           done
 
       - name: Verificar que no hay claves privadas ni .env subido
         run: |
           if find . -maxdepth 3 \( -name "*.pem" -o -name "*.key" -o -name ".env" \) | grep -q .; then
             echo "ERROR: Se encontró un archivo sensible (.pem, .key o .env) en el repositorio"
+            exit 1
+          fi
+          if grep -rnE '[0-9]{8,10}:AA[A-Za-z0-9_-]{30,}' . --exclude-dir=.git 2>/dev/null; then
+            echo "ERROR: Posible token de bot de Telegram expuesto"
             exit 1
           fi

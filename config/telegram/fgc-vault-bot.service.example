@@ -1,0 +1,17 @@
+# Copiar a /etc/systemd/system/fgc-vault-bot.service
+# Activar con: sudo systemctl daemon-reload && sudo systemctl enable --now fgc-vault-bot
+[Unit]
+Description=Bot de Telegram de FGC Vault (proyecto-peleas)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/fgc-vault
+EnvironmentFile=/etc/fgc-vault/telegram.env
+ExecStart=/usr/bin/node /opt/fgc-vault/bot.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
